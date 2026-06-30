@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Love ❤️</title>
+    <style>
+        * { 
+            margin: 0; padding: 0;
+             box-sizing: border-box; 
+            }
+        body {
+            background: #c81010;
+            font-family: 'Georgia', serif;
+            height: 100vh;
+            overflow: hidden;
+        }
+    .page {
+         display: none; 
+         height: 100vh; 
+         animation: fadeIn 0.8s; 
+        }
+    .active { 
+        display: flex; 
+    }
+        @keyframes fadeIn {
+             from { 
+                opacity: 0;
+                 transform: scale(0.95); 
+                }
+                 to {
+                     opacity: 1; 
+                     transform: scale(1); 
+                    } }
+
+        /* Floating Hearts BG */
+    .heart-bg { position: absolute; font-size: 20px; color: rgba(255,255,255,0.3); animation: float 6s infinite; z-index: 0; }
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            50% { opacity: 1; }
+            100% { transform: translateY(-100px) rotate(360deg); opacity: 0; }
+        }
+
+        /* ===== PAGE 1: LOCK SCREEN ===== */
+    .lock-screen { justify-content: center; align-items: center; gap: 80px; position: relative; z-index: 1; }
+    .polaroid { background: white; padding: 15px 15px 60px 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.3); transform: rotate(-5deg); position: relative; }
+    .polaroid::before { content: ''; position: absolute; top: -10px; left: 50%; transform: translateX(-50%); width: 60px; height: 25px; background: #ffd700; opacity: 0.7; }
+    .polaroid img { width: 250px; height: 250px; object-fit: cover; }
+    .polaroid p { text-align: center; margin-top: 15px; color: #333; font-family: 'Comic Sans MS', cursive; }
+    .keypad-section { text-align: center; color: white; }
+    .pause-icon { font-size: 2rem; margin-bottom: 10px; }
+    .enter-text { font-size: 1.1rem; letter-spacing: 3px; margin-bottom: 15px; text-transform: uppercase; }
+    .dots { display: flex; gap: 15px; justify-content: center; margin-bottom: 30px; }
+    .dot { width: 12px; height: 12px; border: 2px solid white; border-radius: 50%; transition: 0.3s; }
+    .dot.filled { background: white; }
+    .keypad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .key { width: 70px; height: 70px; border-radius: 50%; background: rgba(255,255,255,0.2); border: 2px solid rgba(255,255,255,0.3); color: white; font-size: 1.8rem; cursor: pointer; transition: 0.2s; }
+    .key:hover { background: rgba(255,255,255,0.4); transform: scale(1.1); }
+    .key:active { transform: scale(0.95); }
+    .hint { margin-top: 30px; font-size: 0.8rem; opacity: 0.7; }
+
+        /* ===== PAGE 2: NOTE PAGE ===== */
+    .note-page { justify-content: center; align-items: center; gap: 50px; padding: 20px; position: relative; z-index: 1; }
+    .love-note { background: #fffef7; padding: 40px 30px; width: 350px; box-shadow: 0 10px 40px rgba(0,0,0,0.2); transform: rotate(-2deg); }
+    .love-note h2 { color: #c8102e; font-size: 2rem; text-align: center; margin-bottom: 20px; font-family: 'Brush Script MT', cursive; }
+    .love-note p { color: #333; line-height: 1.8; font-size: 1rem; margin-bottom: 15px; }
+    .love-note.signature { text-align: right; margin-top: 30px; font-style: italic; color: #c8102e; }
+    .photo-stack { display: flex; flex-direction: column; gap: 20px; }
+    .mini-polaroid { background: white; padding: 10px 10px 35px 10px; box-shadow: 0 5px 20px rgba(0,0,0,0.3); width: 200px; transition: 0.3s; }
+    .mini-polaroid:nth-child(1) { transform: rotate(3deg); }
+    .mini-polaroid:nth-child(2) { transform: rotate(-2deg); }
+    .mini-polaroid:nth-child(3) { transform: rotate(2deg); }
+    .mini-polaroid:hover { transform: scale(1.05) rotate(0deg); z-index: 10; }
+    .mini-polaroid img { width: 100%; height: 150px; object-fit: cover; }
+
+        /* ===== PAGE 3: SLIDESHOW PAGE ===== */
+    .slideshow-page { justify-content: center; align-items: center; flex-direction: column; text-align: center; color: white; padding: 20px; position: relative; z-index: 1; }
+    .slideshow { position: relative; width: 300px; height: 300px; margin-bottom: 30px; }
+    .slide { position: absolute; width: 100%; height: 100%; opacity: 0; transition: opacity 1s; }
+    .slide.active { opacity: 1; }
+    .slide img { width: 100%; height: 100%; object-fit: cover; border-radius: 20px; border: 5px solid white; box-shadow: 0 10px 30px rgba(0,0,0,0.3); }
+    .final-text h1 { font-size: 2.5rem; margin-bottom: 15px; font-family: 'Brush Script MT', cursive; }
+    .final-text p { font-size: 1.2rem; line-height: 1.8; max-width: 500px; }
+    .hearts-fall { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+    .heart { position: absolute; font-size: 25px; animation: fall 4s linear infinite; }
+        @keyframes fall { to { transform: translateY(100vh) rotate(360deg); opacity: 0; } }
+
+        /* ===== PAGE 4: BIRTHDAY FINAL PAGE ===== */
+    .birthday-page { justify-content: center; align-items: center; flex-direction: column; text-align: center; color: white; position: relative; z-index: 1; }
+    .birthday-text { font-family: 'Brush Script MT', cursive; font-size: 4rem; text-shadow: 0 0 20px rgba(255,255,255,0.8); animation: glow 2s infinite alternate; }
+        @keyframes glow { from { text-shadow: 0 0 20px rgba(255,255,255,0.8); } to { text-shadow: 0 0 30px rgba(255,255,255,1), 0 0 40px #ffd700; } }
+    .wish-text { font-size: 1.1rem; margin: 20px 0; opacity: 0.9; }
+    .confetti { position: absolute; width: 10px; height: 10px; background: #ffd700; animation: confetti-fall 3s linear infinite; }
+        @keyframes confetti-fall { to { transform: translateY(100vh) rotate(720deg); opacity: 0; } }
+
+        /* Buttons */
+    .next-btn { position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%); background: #ffd700; color: #c8102e; border: none; padding: 12px 30px; border-radius: 30px; font-size: 1rem; font-weight: bold; cursor: pointer; box-shadow: 0 4px 15px rgba(0,0,0,0.2); transition: 0.3s; z-index: 10; }
+    .next-btn:hover { transform: translateX(-50%) scale(1.05); }
+    .replay-btn { background: rgba(255,255,255,0.2); border: 2px solid white; color: white; padding: 10px 25px; border-radius: 25px; margin-top: 30px; cursor: pointer; transition: 0.3s; }
+    .replay-btn:hover { background: rgba(255,255,255,0.3); }
+
+        @keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-10px); } 75% { transform: translateX(10px); } }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+        .lock-screen,.note-page { flex-direction: column; gap: 30px; }
+        .polaroid img { width: 200px; height: 200px; }
+        .key { width: 60px; height: 60px; font-size: 1.5rem; }
+        .love-note { width: 90%; padding: 30px 20px; }
+        .birthday-text { font-size: 3rem; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating Hearts BG -->
+    <div class="heart-bg" style="left:10%; animation-delay: 0s;">🤍</div>
+    <div class="heart-bg" style="left:80%; animation-delay: 2s;">🤍</div>
+    <div class="heart-bg" style="left:50%; animation-delay: 4s;">🤍</div>
+    <div class="heart-bg" style="left:25%; animation-delay: 1s;">🤍</div>
+    <div class="heart-bg" style="left:65%; animation-delay: 3s;">🤍</div>
+
+    <!-- PAGE 1: LOCK SCREEN -->
+    <div class="page lock-screen active" id="page1">
+        <div class="polaroid">
+            <img src="we.jpeg" alt="Our Photo">
+            <p>🥰</p>
+        </div>
+        <div class="keypad-section">
+            <div class="pause-icon">||</div>
+            <div class="enter-text">Enter Passcode</div>
+            <div class="dots" id="dots">
+                <div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div>
+            </div>
+            <div class="keypad">
+                <button class="key" onclick="enterDigit('1')">1</button>
+                <button class="key" onclick="enterDigit('2')">2</button>
+                <button class="key" onclick="enterDigit('3')">3</button>
+                <button class="key" onclick="enterDigit('4')">4</button>
+                <button class="key" onclick="enterDigit('5')">5</button>
+                <button class="key" onclick="enterDigit('6')">6</button>
+                <button class="key" onclick="enterDigit('7')">7</button>
+                <button class="key" onclick="enterDigit('8')">8</button>
+                <button class="key" onclick="enterDigit('9')">9</button>
+                <div></div>
+                <button class="key" onclick="enterDigit('0')">0</button>
+                <button class="key" onclick="deleteDigit()">⌫</button>
+            </div>
+            <div class="hint">Our birth Date</div>
+        </div>
+    </div>
+
+    <!-- PAGE 2: NOTE PAGE -->
+    <div class="page note-page" id="page2">
+        <div class="love-note">
+            <h2>Day</h2>
+            <p>Today the world got a little brighter, because it's the day someone wonderful came into it 💛</p>
+            <p>Here's to more laughs, more kindness, and every dream still ahead of you. May this year be more smiles, happier times, beautiful memories.</p>
+            <p>Thank you for being a soul who can see how you deserve all the good things today, and every day after. 🤍</p>
+            <div class="signature">- with love ❤️</div>
+        </div>
+        <div class="photo-stack">
+            <div class="mini-polaroid"><img src="photo 1.jpeg" alt="Memory 2"></div>
+            <div class="mini-polaroid"><img src="photo 2.jpeg" alt="Memory 2" width="120"></div>
+            <div class="mini-polaroid"><img src="photo 3.jpeg" alt="Memory 3"></div>
+        </div>
+        <button class="next-btn" onclick="showPage(3)">CLICK ME 😘</button>
+    </div>
+
+    <!-- PAGE 3: SLIDESHOW PAGE -->
+    <div class="page slideshow-page" id="page3">
+        <div class="hearts-fall" id="heartsFall"></div>
+        <div class="slideshow">
+            <div class="slide active"><img src="p1.jpeg" alt="Slide 1" ></div>
+            <div class="slide"><img src="p2.jpeg" alt="Slide 2" ></div>
+            <div class="slide"><img src="p3.jpeg" alt="Slide 3"></div>
+            <div class="slide"><img src="p4.jpeg" alt="Slide 4" ></div>
+        </div>
+        <div class="final-text">
+            <h1>Forever & Always ❤️</h1>
+           <p>
+            ನಿನ್ನ "ನನ್ನವಳಾಗುವಿಯಾ?" ಎಂಬ ಪ್ರಶ್ನೆಗೆ ನನ್ನ "ಎಂದೆಂದಿಗೂ" ಎಂಬ ಉತ್ತರ.<br>
+           ಆ ದಿನವೇ ನಮ್ಮ ಪ್ರೀತಿಯ ಮೊದಲ ಅಧ್ಯಾಯ ಶುರುವಾಯಿತು.<br>
+           ಪ್ರಸ್ತಾಪಿಸಿದ ದಿನ ನಿನ್ನದು, ಒಪ್ಪಿಕೊಂಡ ದಿನ ನನ್ನದು,<br>
+           ಆದರೆ ನಮ್ಮ ಪ್ರೇಮ ಕಥೆ ಮಾತ್ರ ನಮ್ಮಿಬ್ಬರದೇ ❤️<br></p>
+        </div>
+    </div>
+
+    <script>
+        let passcode = "2922"; // IDANNA BADLISU - Ninna date haaku
+        let input = "";
+        let currentSlide = 0;
+        let slideInterval;
+        let heartInterval;
+
+        // Page Navigation
+        function showPage(num) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById('page' + num).classList.add('active');
+            
+            // Clear intervals
+            clearInterval(slideInterval);
+            clearInterval(heartInterval);
+            
+            if (num === 3) startSlideshow();
+            if (num === 4) startConfetti();
+            if (num === 1) { input = ""; updateDots(); }
+        }
+
+        // Lock Screen Logic
+        function enterDigit(num) {
+            if (input.length < 4) {
+                input += num;
+                updateDots();
+                if (input.length === 4) checkPasscode();
+            }
+        }
+        function deleteDigit() { input = input.slice(0, -1); updateDots(); }
+        function updateDots() {
+            let dots = document.querySelectorAll('.dot');
+            dots.forEach((dot, index) => {
+                if (index < input.length) dot.classList.add('filled');
+                else dot.classList.remove('filled');
+            });
+        }
+        function checkPasscode() {
+            if (input === passcode) {
+                showPage(2);
+            } else {
+                document.querySelector('.keypad-section').style.animation = 'shake 0.5s';
+                setTimeout(() => {
+                    document.querySelector('.keypad-section').style.animation = '';
+                    input = ""; updateDots();
+                }, 500);
+            }
+        }
+
+        // Page 3 Slideshow
+        function startSlideshow() {
+            slideInterval = setInterval(() => {
+                document.querySelectorAll('.slide').forEach(s => s.classList.remove('active'));
+                currentSlide = (currentSlide + 1) % 4;
+                document.querySelectorAll('.slide')[currentSlide].classList.add('active');
+            }, 3000);
+
+            // Falling hearts
+            heartInterval = setInterval(() => {
+                let heart = document.createElement('div');
+                heart.className = 'heart';
+                heart.innerHTML = '❤️';
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.animationDuration = Math.random() * 3 + 2 + 's';
+                document.getElementById('heartsFall').appendChild(heart);
+                setTimeout(() => heart.remove(), 5000);
+            }, 300);
+        }
+
+        // Page 4 Confetti
+        function startConfetti() {
+            const colors = ['#ffd700', '#ffffff', '#ff69b4', '#87ceeb', '#ff6347'];
+            for(let i = 0; i < 150; i++) {
+                setTimeout(() => {
+                    let confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    confetti.style.left = Math.random() * 100 + 'vw';
+                    confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.animationDuration = Math.random() * 3 + 2 + 's';
+                    confetti.style.animationDelay = Math.random() * 2 + 's';
+                    document.getElementById('confettiContainer').appendChild(confetti);
+                    setTimeout(() => confetti.remove(), 5000);
+                }, i * 20);
+            }
+        }
+    </script>
+</body>
+</html>
